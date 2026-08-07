@@ -8,11 +8,11 @@ A Claude Code skill for when AI-generated art comes out wrong — and for gettin
 [![Tests](https://github.com/wan-huiyan/guide-your-ai-art/actions/workflows/test.yml/badge.svg)](https://github.com/wan-huiyan/guide-your-ai-art/actions/workflows/test.yml)
 [![Claude Code](https://img.shields.io/badge/Claude_Code-skill-orange)](https://claude.com/claude-code)
 
-![The same animation before and after, looping side by side](docs/before-after.gif)
+![Two failed generation rounds looping beside the finished asset](docs/before-after.gif)
 
-Same character, same generator. On the left, what came back: ten seconds, 16:9, opening cropped at the chest because the start frame was square, and six seconds of nothing once the bow finishes. On the right, the finished asset: four seconds, square, trimmed to the motion, backed in the app's own token colour.
+Two rounds of what actually came back, against the asset that shipped. Round one grew a second character at eight seconds. Round two opened cropped at the chest, turned sideways mid-bow, and quietly restyled her face along the way. On the right: four seconds, square, trimmed to the motion, backed in the app's own token colour.
 
-None of the difference came from a better prompt. It came from measuring the file.
+Not one of those was fixed by writing a better prompt. Each had a mechanical cause, and each was already sitting in the file:
 
 ![Three generation failures and their mechanical causes](docs/catches.png)
 
