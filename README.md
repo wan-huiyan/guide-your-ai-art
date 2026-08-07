@@ -8,7 +8,7 @@ A Claude Code skill for when AI-generated art comes out wrong — and for gettin
 [![Tests](https://github.com/wan-huiyan/guide-your-ai-art/actions/workflows/test.yml/badge.svg)](https://github.com/wan-huiyan/guide-your-ai-art/actions/workflows/test.yml)
 [![Claude Code](https://img.shields.io/badge/Claude_Code-skill-orange)](https://claude.com/claude-code)
 
-![Measuring a generated animation](docs/motion-plot.svg)
+![Three generation failures and their mechanical causes](docs/catches.png)
 
 ## The idea
 
@@ -17,6 +17,10 @@ When a generated video or image comes back wrong, the instinct is to rewrite the
 None of that is guessable from the prompt. All of it is visible in the file.
 
 This skill is the habit of opening the output and measuring it first, plus the specific measurements worth running.
+
+Vague complaints become specific once you plot them. "It pauses halfway and then goes stiff" is a real hold at the bottom of the motion, a constant-velocity return, and six seconds of frozen clip:
+
+![Head height over time, with the hold and the dead tail marked](docs/motion-plot.svg)
 
 ## Quick Start
 
@@ -59,6 +63,10 @@ npx skills add wan-huiyan/guide-your-ai-art --global
 - **A symptom-to-cause table** that maps what you're seeing to the mechanical thing that caused it.
 - **Copy-paste ffmpeg and Python** for each measurement, plus the correction work.
 - **The surface half** — matching a design token exactly, recolouring without touching the artwork, and building a dark-mode cut that doesn't halo.
+
+![The same animation cut for four app surfaces](docs/surfaces.png)
+
+One asset per surface, each backed in that surface's own token colour. The alternative — shipping one cut and tinting it at the call site — is what produces seams, and is usually what a design handoff means when it says "never recolour".
 
 ## Typical loop vs. with the skill
 
@@ -128,4 +136,6 @@ npx skills add wan-huiyan/guide-your-ai-art --global
 
 ## License
 
-MIT
+MIT — for the skill, the recipes and the test suite.
+
+**The demo artwork is not covered by it.** The character in `docs/catches.png` and `docs/surfaces.png` is © Huiyan Wan, reproduced here to illustrate what the skill catches. It is not licensed for reuse, redistribution or training. Everything else in this repository is yours under MIT.
