@@ -1,0 +1,12 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "wan-huiyan-guide-your-ai-art",
+  "description": "Diagnose and finish AI-generated art by measuring the output instead of rewriting the prompt.",
+  "owner": { "name": "Huiyan Wan" },
+  "plugins": [{
+    "name": "guide-your-ai-art",
+    "source": "./plugins/guide-your-ai-art",
+    "description": "Measure a wrong AI-generated image, video or GIF to find the mechanical cause, then prepare it for a real app surface.",
+    "version": "0.1.0"
+  }]
+}

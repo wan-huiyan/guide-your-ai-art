@@ -1,0 +1,26 @@
+name: test
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node: [20, 22]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+      # The description gate is Python. Pin it so the Node test that shells
+      # out to it can never silently skip.
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Node test suite
+        run: npm test
+      - name: Skill description cap gate
+        run: python3 plugins/guide-your-ai-art/scripts/check_skill_descriptions.py . --no-color --triggers
