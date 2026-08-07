@@ -8,23 +8,15 @@ A Claude Code skill for when AI-generated art comes out wrong — and for gettin
 [![Tests](https://github.com/wan-huiyan/guide-your-ai-art/actions/workflows/test.yml/badge.svg)](https://github.com/wan-huiyan/guide-your-ai-art/actions/workflows/test.yml)
 [![Claude Code](https://img.shields.io/badge/Claude_Code-skill-orange)](https://claude.com/claude-code)
 
+![Two failed rounds looping beside the asset that shipped](docs/comparison.gif)
+
+Two of the rounds that actually came back from a capable generator, given a careful prompt — and the asset that eventually shipped. Round one grew a second character. Round two opened cropped at the chest and turned sideways mid-bow. The one on the right is four seconds instead of ten, square instead of 16:9, trimmed to the motion, and backed in the host app's own token colour so it sits on the page without a seam.
+
+All three panels run at 24fps from the 1280×720 originals — the comparison is like-for-like, and the failures are the generator's, not an artefact of how they were captured.
+
+Not one of them was fixed by writing a better prompt. Each had a mechanical cause, sitting in the file the whole time:
+
 ![Three generation failures and their mechanical causes](docs/catches.png)
-
-Three rounds of what actually came back from a competent generator, given a careful prompt. A second character walked in at eight seconds. The next round opened cropped at the chest. The one after that turned sideways mid-bow.
-
-Not one of those was fixed by writing a better prompt. Each had a mechanical cause, and each was already sitting in the file.
-
-<table><tr><td width="260">
-
-![The finished animation, looping](docs/shipped.gif)
-
-</td><td>
-
-**What came out the other end** — four seconds instead of ten, square instead of 16:9, trimmed to the motion, and backed in the host app's own token colour so it sits on the page without a seam.
-
-Every change came from a measurement, not from another adjective.
-
-</td></tr></table>
 
 ## The idea
 
@@ -164,4 +156,4 @@ And the tools the skill actually uses to measure and correct their output:
 
 MIT — for the skill, the recipes and the test suite.
 
-**The demo artwork is not covered by it.** The character in `docs/shipped.gif`, `docs/catches.png` and `docs/surfaces.png` is © Huiyan Wan, reproduced here to illustrate what the skill catches. It is not licensed for reuse, redistribution or training. Everything else in this repository is yours under MIT.
+**The demo artwork is not covered by it.** The character in `docs/comparison.gif`, `docs/catches.png` and `docs/surfaces.png` is © Huiyan Wan, reproduced here to illustrate what the skill catches. It is not licensed for reuse, redistribution or training. Everything else in this repository is yours under MIT.
