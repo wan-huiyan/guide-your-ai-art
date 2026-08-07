@@ -8,6 +8,12 @@ A Claude Code skill for when AI-generated art comes out wrong — and for gettin
 [![Tests](https://github.com/wan-huiyan/guide-your-ai-art/actions/workflows/test.yml/badge.svg)](https://github.com/wan-huiyan/guide-your-ai-art/actions/workflows/test.yml)
 [![Claude Code](https://img.shields.io/badge/Claude_Code-skill-orange)](https://claude.com/claude-code)
 
+![The same animation before and after, looping side by side](docs/before-after.gif)
+
+Same character, same generator. On the left, what came back: ten seconds, 16:9, opening cropped at the chest because the start frame was square, and six seconds of nothing once the bow finishes. On the right, the finished asset: four seconds, square, trimmed to the motion, backed in the app's own token colour.
+
+None of the difference came from a better prompt. It came from measuring the file.
+
 ![Three generation failures and their mechanical causes](docs/catches.png)
 
 ## The idea
@@ -115,10 +121,20 @@ One asset per surface, each backed in that surface's own token colour. The alter
 | `python3` + `pillow`, `numpy` | Yes | No measurement or recolouring |
 | `scipy` | For the dark-mode half only | Connectivity and matting recipes won't run; everything else does |
 
-## Related skills
+## Tools this was worked out on
 
-- [publish-skill](https://github.com/wan-huiyan/publish-skill) — packaging a skill into an installable plugin
-- [superpowers](https://github.com/obra/superpowers) — the skill-writing discipline this was built with
+The generators that produced the artwork and the animation:
+
+- **[Nano Banana](https://deepmind.google/models/gemini-image/)** (Gemini image generation) — the character illustration and the start frames
+- **[Veo 3.1](https://deepmind.google/models/veo/)** — the bowing animation, across the several rounds the demo above is drawn from
+
+And the tools the skill actually uses to measure and correct their output:
+
+- **[ffmpeg](https://ffmpeg.org)** — frame extraction, contact sheets, trimming, palette-based GIF encoding
+- **[Pillow](https://python-pillow.github.io)** + **[NumPy](https://numpy.org)** — every measurement, and the masked recolour
+- **[SciPy](https://scipy.org)** — connected components and the alpha matte for the dark-mode cut
+
+**Nothing here is specific to those two generators.** Aspect-ratio crops, reference sheets read as multiple subjects, negative prompts with no field to live in, and holds at the extreme of a motion are all general. Kling, Sora, Runway, Midjourney and Luma produce the same failures, and the same measurements find them.
 
 <details>
 <summary><strong>Quality checklist — what this guarantees</strong></summary>
@@ -138,4 +154,4 @@ One asset per surface, each backed in that surface's own token colour. The alter
 
 MIT — for the skill, the recipes and the test suite.
 
-**The demo artwork is not covered by it.** The character in `docs/catches.png` and `docs/surfaces.png` is © Huiyan Wan, reproduced here to illustrate what the skill catches. It is not licensed for reuse, redistribution or training. Everything else in this repository is yours under MIT.
+**The demo artwork is not covered by it.** The character in `docs/before-after.gif`, `docs/catches.png` and `docs/surfaces.png` is © Huiyan Wan, reproduced here to illustrate what the skill catches. It is not licensed for reuse, redistribution or training. Everything else in this repository is yours under MIT.
