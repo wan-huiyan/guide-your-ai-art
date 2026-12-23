@@ -63,7 +63,7 @@ def load_input(path, backdrop):
     try:
         with Image.open(path) as image:
             image = ImageOps.exif_transpose(image).convert("RGBA")
-    except OSError as error:
+    except (OSError, Image.DecompressionBombError) as error:
         raise BadInput("cannot read %s: %s" % (path, error))
     base = Image.new("RGBA", image.size, backdrop + (255,))
     return Image.alpha_composite(base, image).convert("RGB")
@@ -172,6 +172,8 @@ def refine(source, frame, mode, box):
         return (min(max(x, 0.0), outer.width - w), min(max(y, 0.0), outer.height - w * ratio), w)
 
     def score(x, y, w):
+        if w < 1 or w * ratio < 1:  # thinner than a pixel: nothing to compare
+            return -1.0
         return reference.score(outer.resize(reference.size, Image.BILINEAR,
                                             box=(x, y, x + w, min(outer.height, y + w * ratio))))
 
@@ -278,7 +280,11 @@ def main(argv=None):
         return 2
     if args.save_frame:
         frame.save(args.save_frame)
-    verdict, code, lines = judge(source, frame)
+    try:
+        verdict, code, lines = judge(source, frame)
+    except Exception as error:  # Python would exit 1, which here means "cropped"
+        print("check_first_frame: could not compare: %r" % error, file=sys.stderr)
+        return 2
     print("your image %dx%d, frame 0 %dx%d" % (source.size + frame.size))
     print(verdict)
     for line in lines:

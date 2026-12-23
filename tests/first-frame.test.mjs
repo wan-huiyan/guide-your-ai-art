@@ -118,6 +118,11 @@ test("an unreadable input exits 2", () => {
   assert.match(result.stderr, /no such file/);
 });
 
+test("a very thin picture gives no verdict, not a crash that reads as cropped", () => {
+  execFileSync(FFMPEG, ["-y", "-v", "error", "-f", "lavfi", "-i", "testsrc2=size=2000x20", "-frames:v", "1", file("thin.png")]);
+  expect(check("thin.png", clip("art.png", "scale=640:360", "wide.mp4")), "CANNOT TELL", 3);
+});
+
 test("cases it does not handle give no verdict rather than a wrong one", () => {
   const cropThenBars = "crop=720:720:280:0,pad=1280:720:280:0:black";
   expect(check("art.png", clip("art.png", cropThenBars, "croppad.mp4")), "CANNOT TELL", 3);
