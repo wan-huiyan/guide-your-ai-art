@@ -1,0 +1,7 @@
+$ check_first_frame.py start.png clip.mp4
+your image 1280x720, frame 0 480x480
+CROPPED
+  frame 0 shows x 280 to 999 and y 0 to 720 of your 1280x720 image
+  kept 56% of the width and 100% of the height
+  the tool did this to your input; a new prompt will not undo it
+  match 0.999 (whole picture resized into the frame: 0.353)
