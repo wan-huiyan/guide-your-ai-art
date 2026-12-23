@@ -1,7 +1,7 @@
 {
   "name": "guide-your-ai-art",
   "description": "Use when AI-generated art is wrong or has to go into a real app — an illustration, animated character, video or GIF where a second character appears, framing crops or zooms unexpectedly, motion looks stiff or seems to pause mid-action, a safety filter refuses a harmless cartoon subject, the background clashes with the app's colours, or dark mode has no version.",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "author": { "name": "Huiyan Wan" },
   "repository": "https://github.com/wan-huiyan/guide-your-ai-art",
   "license": "MIT",

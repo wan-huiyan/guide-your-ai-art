@@ -20,6 +20,11 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      # The first-frame tests make real clips. They fail, never skip, without these.
+      - name: ffmpeg, numpy and pillow
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          python3 -m pip install --quiet numpy pillow
       - name: Node test suite
         run: npm test
       - name: Skill description cap gate

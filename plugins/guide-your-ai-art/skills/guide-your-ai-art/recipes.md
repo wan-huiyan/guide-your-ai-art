@@ -19,24 +19,25 @@ ffmpeg -ss 1.5 -t 4 -i in.mp4 -vf "fps=8,scale=160:-1,tile=8x4" -frames:v 1 wind
 
 ## 2. Frame 0 versus the input you supplied
 
-If these differ, the tool transformed your input and the prompt is irrelevant.
+If frame 0 was cropped, padded or stretched, the tool transformed your input and
+rewording the prompt will not help. The script is in `scripts/` next to this file.
 
 ```bash
-ffmpeg -ss 0 -i in.mp4 -frames:v 1 frame0.png
+python3 scripts/check_first_frame.py start_frame_you_supplied.png in.mp4 --save-frame frame0.png
 ```
 
-Compare visually, and check the subject's size and position:
+| Verdict | Exit code | Meaning |
+|---|---|---|
+| SAME | 0 | Frame 0 is your whole picture. Resizing and compression are fine. |
+| CROPPED | 1 | Only part of your picture is in frame 0. The part kept is printed. |
+| PADDED | 1 | Your whole picture sits inside a larger frame with plain bars. |
+| STRETCHED | 1 | Your whole picture, squeezed to a different shape. |
+| CANNOT TELL | 3 | A different or redrawn picture, or too little detail. Look yourself. |
 
-```python
-from PIL import Image
-import numpy as np
-for f in ('frame0.png', 'start_frame_you_supplied.png'):
-    a = np.array(Image.open(f).convert('RGB')).astype(int)
-    m = a.sum(axis=2) < 560                      # below a light background
-    ys, xs = np.where(m)
-    print(f, 'subject h', ys.max()-ys.min(), 'w', xs.max()-xs.min(),
-          'top', ys.min(), 'bottom', ys.max())
-```
+Exit code 2 means an input could not be read. A side that is off by under 2% is
+treated as rounding: in the tests a 1.5% crop reads as SAME and a 3% crop as
+CROPPED. Very heavy crops (under about a third left) are not searched for. It has
+only been tested on made-up clips.
 
 ## 3. Motion over time
 
