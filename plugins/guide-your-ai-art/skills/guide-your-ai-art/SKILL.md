@@ -29,8 +29,11 @@ Before proposing any prompt change:
 
 1. **Contact-sheet the whole clip** into one image. Spawned characters, style drift
    and framing changes are obvious here and invisible in a prompt diff.
-2. **Compare frame 0 against the input you supplied.** If they differ, the *tool*
-   transformed your input. That is not a model decision and no prompt will fix it.
+2. **Compare frame 0 against the input you supplied:**
+   `python3 scripts/check_first_frame.py your_image.png clip.mp4` (the script is in
+   this skill's folder). CROPPED, PADDED or STRETCHED means the *tool* transformed
+   your input. That is not a model decision and no prompt will fix it. CANNOT TELL
+   is not a pass: look at both pictures.
 3. **Plot motion over time** — per-frame difference plus a position track of one
    landmark. "Rigid" and "it pauses" become a plateau or a constant-velocity
    segment you can point at.

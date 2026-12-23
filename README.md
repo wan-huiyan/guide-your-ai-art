@@ -1,12 +1,37 @@
 # guide-your-ai-art
 
-A Claude Code skill for when AI-generated art comes out wrong — and for getting it onto a real app surface once it's right.
+A Claude Code skill for people who put AI-generated art into an app. When a picture or clip comes back wrong, it measures the file before anyone rewrites the prompt, then helps fit the art to the app.
+
 
 [![GitHub release](https://img.shields.io/github/v/release/wan-huiyan/guide-your-ai-art)](https://github.com/wan-huiyan/guide-your-ai-art/releases)
 [![license](https://img.shields.io/github/license/wan-huiyan/guide-your-ai-art)](LICENSE)
 [![last commit](https://img.shields.io/github/last-commit/wan-huiyan/guide-your-ai-art)](https://github.com/wan-huiyan/guide-your-ai-art/commits)
 [![Tests](https://github.com/wan-huiyan/guide-your-ai-art/actions/workflows/test.yml/badge.svg)](https://github.com/wan-huiyan/guide-your-ai-art/actions/workflows/test.yml)
 [![Claude Code](https://img.shields.io/badge/Claude_Code-skill-orange)](https://claude.com/claude-code)
+
+## First check: did the tool crop your image?
+
+Some faults cannot be fixed by rewording. If the video tool cut your start image, only a new input shape will help. One script tells you:
+
+```bash
+python3 plugins/guide-your-ai-art/skills/guide-your-ai-art/scripts/check_first_frame.py your_image.png clip.mp4
+```
+
+![On the left a drawn figure holding two balloons, with a red box marking the square the clip kept; on the right frame 0 of the clip, where both balloons are gone](docs/first-frame/crop.png)
+
+```text
+your image 1280x720, frame 0 480x480
+CROPPED
+  frame 0 shows x 280 to 999 and y 0 to 720 of your 1280x720 image
+  kept 56% of the width and 100% of the height
+  the tool did this to your input; a new prompt will not undo it
+```
+
+This example is made up: the figure is drawn by code and the clip was cropped on purpose with ffmpeg. Rebuild it with [`make_example.py`](docs/first-frame/make_example.py). Full output: [`output.txt`](docs/first-frame/output.txt).
+
+It reports SAME, CROPPED, PADDED, STRETCHED or CANNOT TELL, and is [tested](tests/first-frame.test.mjs) on clips made with ffmpeg. It has not been tried on a set of real generator outputs. Needs `ffmpeg`, `numpy` and `pillow`.
+
+## A real case
 
 ![Two failed rounds looping beside the asset that shipped](docs/comparison.gif)
 
@@ -48,15 +73,21 @@ Claude: [extracts frames, plots head height over time]
 
 **Claude Code**
 
+Run these two commands one at a time:
+
 ```bash
 /plugin marketplace add wan-huiyan/guide-your-ai-art
+```
+
+```bash
 /plugin install guide-your-ai-art@wan-huiyan-guide-your-ai-art
 ```
 
-Or clone it:
+Or copy the skill folder yourself:
 
 ```bash
-git clone https://github.com/wan-huiyan/guide-your-ai-art.git ~/.claude/skills/guide-your-ai-art
+git clone --depth 1 https://github.com/wan-huiyan/guide-your-ai-art.git /tmp/guide-your-ai-art
+mkdir -p ~/.claude/skills && cp -R /tmp/guide-your-ai-art/plugins/guide-your-ai-art/skills/guide-your-ai-art ~/.claude/skills/guide-your-ai-art
 ```
 
 **Cursor** (2.4+)
@@ -69,7 +100,8 @@ npx skills add wan-huiyan/guide-your-ai-art --global
 
 - **Three measurements to run before touching the prompt** — contact-sheet the clip, compare frame 0 against the input you supplied, plot motion over time.
 - **A symptom-to-cause table** that maps what you're seeing to the mechanical thing that caused it.
-- **Copy-paste ffmpeg and Python** for each measurement, plus the correction work.
+- **A first-frame script** that says whether the tool cropped, padded or stretched your image.
+- **Copy-paste ffmpeg and Python** for the other measurements, plus the correction work.
 - **The surface half** — matching a design token exactly, recolouring without touching the artwork, and building a dark-mode cut that doesn't halo.
 
 ![The same animation cut for four app surfaces](docs/surfaces.png)
@@ -81,7 +113,7 @@ One asset per surface, each backed in that surface's own token colour. The alter
 | | Typical | With the skill |
 |---|---|---|
 | A second character appears | Add "one character only" to the prompt, regenerate, hope | Count subjects in the reference image; check whether the clip outlasts the action |
-| Output is zoomed in | Add "wide shot", regenerate | Compare frame 0 to the start frame — if they differ, the tool cropped and no prompt will fix it |
+| Output is zoomed in | Add "wide shot", regenerate | Run the first-frame check: if the tool cropped your image, no prompt will fix it |
 | "The motion looks stiff" | Add "smooth", "fluid", "natural" | Plot position over time; point at the plateau or the constant-velocity ramp |
 | Background clashes with the app | Eyedropper the screenshot, nudge until it looks close | Read the design token from source; verify every frame lands on it exactly |
 | Dark mode | Ship the light asset and hope | Check no artwork pixel is darker than the dark background, then matte properly |
@@ -91,7 +123,7 @@ One asset per surface, each backed in that surface's own token colour. The alter
 | Step | What happens |
 |---|---|
 | 1 | Contact-sheet the whole clip into one image — spawned characters and drift are obvious here and invisible in a prompt diff |
-| 2 | Compare frame 0 with the input you supplied — a difference means the tool transformed your input |
+| 2 | Run `check_first_frame.py`: CROPPED, PADDED or STRETCHED means the tool transformed your input |
 | 3 | Plot per-frame motion and a landmark's position — "rigid" and "it pauses" become a shape you can point at |
 | 4 | Match the symptom to its mechanical cause, and change the input rather than the adjectives |
 | 5 | For the app: read the target colour from source, recolour with a mask, verify the artwork didn't move |
@@ -110,6 +142,7 @@ One asset per surface, each backed in that surface's own token colour. The alter
 ## Limitations
 
 - **Not tested against fresh agents yet.** The skill was written from a documented baseline of an agent failing without it, but the second half of the loop — confirming it changes another agent's behaviour — has not been run. Treat it as a well-grounded draft.
+- **The first-frame script has only been tested on made-up clips.** Cropping and padding together, mirroring, rotation and blurred bars come out as CANNOT TELL. It ignores a side that is off by under 2%.
 - **Doesn't generate anything.** It has no image or video model. It diagnoses and corrects what a generator gave you.
 - **The dark-mode recipe assumes a flat, known background.** The matte is computed off an exactly-flat backing. Textured or gradient backgrounds need a real matting tool.
 - **Colour examples are for a light, hand-drawn, dark-outlined style.** The thresholds in the recipes (luminance 160 for linework, 560 for "below a light background") are starting points, not constants.
@@ -141,7 +174,7 @@ And the tools the skill actually uses to measure and correct their output:
 <details>
 <summary><strong>Quality checklist — what this guarantees</strong></summary>
 
-- Every recipe in `recipes.md` has been run against real assets, not written from memory
+- The measurement and correction snippets in `recipes.md` were run against real assets; the first-frame script has so far been run only on made-up clips
 - The symptom-to-cause table lists only causes that were confirmed by measurement, not suspected
 - No thresholds are presented as universal — the style-dependent ones are called out in Limitations
 - The description fits the skill-listing cap with headroom, so no trigger is silently truncated
@@ -150,6 +183,7 @@ And the tools the skill actually uses to measure and correct their output:
 
 ## Version history
 
+- **0.2.0** — `check_first_frame.py` and its tests; fixed the clone install line.
 - **0.1.0** — First release. Diagnosis half (contact sheets, frame-0 comparison, motion plots, symptom table) and surface half (design-token matching, masked recolour, dark-mode matting).
 
 ## License
