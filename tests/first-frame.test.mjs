@@ -80,6 +80,13 @@ test("a small 6% zoom is still caught", () => {
   expect(check("art.png", clip("art.png", "crop=1204:678:38:21,scale=1280:720", "small.mp4")), "CROPPED", 1);
 });
 
+test("the line between rounding and cropping: 1.5% off reads as SAME, 3% as CROPPED", () => {
+  expect(check("art.png", clip("art.png", "crop=1260:708:10:6,scale=1280:720", "a15.mp4")), "SAME", 0);
+  expect(check("art.png", clip("art.png", "crop=1242:698:19:11,scale=1280:720", "a30.mp4")), "CROPPED", 1);
+  expect(check("scene.png", clip("scene.png", "crop=788:788:6:6,scale=800:800", "s15.mp4")), "SAME", 0);
+  expect(check("scene.png", clip("scene.png", "crop=776:776:12:12,scale=800:800", "s30.mp4")), "CROPPED", 1);
+});
+
 test("bars are reported as padding, not cropping", () => {
   const result = check("art.png", clip("art.png", "scale=640:360,pad=640:640:0:140:black", "bars.mp4"));
   expect(result, "PADDED", 1);
@@ -115,4 +122,9 @@ test("cases it does not handle give no verdict rather than a wrong one", () => {
   const cropThenBars = "crop=720:720:280:0,pad=1280:720:280:0:black";
   expect(check("art.png", clip("art.png", cropThenBars, "croppad.mp4")), "CANNOT TELL", 3);
   expect(check("art.png", clip("art.png", "hflip,scale=640:360", "mirror.mp4")), "CANNOT TELL", 3);
+  expect(check("art.png", clip("art.png", "rotate=0.1:fillcolor=0xFBF8F1,scale=640:360", "turn.mp4")), "CANNOT TELL", 3);
+  const blurredBars = "split[a][b];[a]scale=1280:720,boxblur=20[bg];[b]scale=720:720[fg];[bg][fg]overlay=280:0";
+  expect(check("scene.png", clip("scene.png", blurredBars, "blur.mp4")), "CANNOT TELL", 3);
+  // Heavier than the search goes: a small piece of the picture blown up.
+  expect(check("scene.png", clip("scene.png", "crop=200:200:300:300,scale=800:800", "heavy.mp4")), "CANNOT TELL", 3);
 });

@@ -224,11 +224,12 @@ def judge(source, frame):
     crop_score, crop_box = best.get("crop", (-1.0, None))
     pad_score, pad_box = best.get("pad", (-1.0, None))
 
-    # A crop that keeps (almost) everything is not a crop, and nor is such a pad.
+    # A crop that keeps (almost) everything is not a crop, and nor is such a pad:
+    # its score counts towards "whole picture" instead.
     if crop_box and (crop_box[2] >= W * (1 - TOLERANCE) and crop_box[3] >= H * (1 - TOLERANCE)):
-        crop_score = -1.0
+        whole, crop_score = max(whole, crop_score), -1.0
     if pad_box and (pad_box[2] >= w * (1 - TOLERANCE) and pad_box[3] >= h * (1 - TOLERANCE)):
-        pad_score = -1.0
+        whole, pad_score = max(whole, pad_score), -1.0
     if pad_box and not bars_are_plain(frame, pad_box):
         pad_score = -1.0
 

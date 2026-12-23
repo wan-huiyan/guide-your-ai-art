@@ -34,8 +34,10 @@ python3 scripts/check_first_frame.py start_frame_you_supplied.png in.mp4 --save-
 | STRETCHED | 1 | Your whole picture, squeezed to a different shape. |
 | CANNOT TELL | 3 | A different or redrawn picture, or too little detail. Look yourself. |
 
-Exit code 2 means an input could not be read. It ignores a side that is off by
-under 2%. It has only been tested on made-up clips.
+Exit code 2 means an input could not be read. A side that is off by under 2% is
+treated as rounding: in the tests a 1.5% crop reads as SAME and a 3% crop as
+CROPPED. Very heavy crops (under about a third left) are not searched for. It has
+only been tested on made-up clips.
 
 ## 3. Motion over time
 

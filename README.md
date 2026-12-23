@@ -142,7 +142,7 @@ One asset per surface, each backed in that surface's own token colour. The alter
 ## Limitations
 
 - **Not tested against fresh agents yet.** The skill was written from a documented baseline of an agent failing without it, but the second half of the loop — confirming it changes another agent's behaviour — has not been run. Treat it as a well-grounded draft.
-- **The first-frame script has only been tested on made-up clips.** Cropping and padding together, mirroring, rotation and blurred bars come out as CANNOT TELL. It ignores a side that is off by under 2%.
+- **The first-frame script has only been tested on made-up clips.** Cropping and padding together, mirroring, rotation and blurred bars come out as CANNOT TELL. A side that is off by under 2% is treated as rounding: in the tests a 1.5% crop reads as SAME and a 3% crop as CROPPED. Very heavy crops (under about a third of the picture's width or height left) are not searched for.
 - **Doesn't generate anything.** It has no image or video model. It diagnoses and corrects what a generator gave you.
 - **The dark-mode recipe assumes a flat, known background.** The matte is computed off an exactly-flat backing. Textured or gradient backgrounds need a real matting tool.
 - **Colour examples are for a light, hand-drawn, dark-outlined style.** The thresholds in the recipes (luminance 160 for linework, 560 for "below a light background") are starting points, not constants.
