@@ -31,6 +31,10 @@ This example is made up: the figure is drawn by code and the clip was cropped on
 
 It reports SAME, CROPPED, PADDED, STRETCHED or CANNOT TELL, and is [tested](tests/first-frame.test.mjs) on clips made with ffmpeg. It has not been tried on a set of real generator outputs. Needs `ffmpeg`, `numpy` and `pillow`.
 
+## Does it beat just asking Claude? Not in our test
+
+We gave three broken clips to two fresh agents, one with this skill and one without. Both found every cause, measured it and gave a fix that works: 9 of 9 points each. One run each, on made-up clips. [Clips, prompts, replies and scores](proof/).
+
 ## A real case
 
 ![Two failed rounds looping beside the asset that shipped](docs/comparison.gif)
@@ -141,7 +145,7 @@ One asset per surface, each backed in that surface's own token colour. The alter
 
 ## Limitations
 
-- **Not tested against fresh agents yet.** The skill was written from a documented baseline of an agent failing without it, but the second half of the loop — confirming it changes another agent's behaviour — has not been run. Treat it as a well-grounded draft.
+- **A plain request did just as well in our one test.** Three made-up broken clips, one run each: 9 of 9 points with the skill and 9 of 9 without. See [`proof/`](proof/).
 - **The first-frame script has only been tested on made-up clips.** Cropping and padding together, mirroring, rotation and blurred bars come out as CANNOT TELL. A side that is off by under 2% is treated as rounding: in the tests a 1.5% crop reads as SAME and a 3% crop as CROPPED. Very heavy crops (under about a third of the picture's width or height left) are not searched for.
 - **Doesn't generate anything.** It has no image or video model. It diagnoses and corrects what a generator gave you.
 - **The dark-mode recipe assumes a flat, known background.** The matte is computed off an exactly-flat backing. Textured or gradient backgrounds need a real matting tool.
