@@ -1,5 +1,7 @@
 # guide-your-ai-art
 
+> **Archived on 26 December 2026.** The skill and its script can still be installed and read. They get no more updates.
+
 A Claude Code skill for people who put AI-generated art into an app. When a picture or clip comes back wrong, it measures the file before anyone rewrites the prompt, then helps fit the art to the app.
 
 
